@@ -22,10 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip static site
+      - name: Unzip static site and set analytics site
         run: |
           rm -rf dist && mkdir dist
           unzip -q headbop-site.zip -d dist
+          grep -rl 'luoguiyang\.goatcounter\.com' dist | xargs -r sed -i 's/luoguiyang\.goatcounter\.com/headbop.goatcounter.com/g'
           touch dist/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
