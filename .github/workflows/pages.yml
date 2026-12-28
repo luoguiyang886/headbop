@@ -28,6 +28,10 @@ jobs:
           unzip -q headbop-site.zip -d dist
           grep -rl 'luoguiyang\.goatcounter\.com' dist | xargs -r sed -i 's/luoguiyang\.goatcounter\.com/headbop.goatcounter.com/g'
           touch dist/.nojekyll
+      - name: Generate Headbop OG image and patch meta
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 tools/make_og.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
